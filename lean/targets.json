@@ -24,6 +24,30 @@
           "value": "该等式确定每一种大小和块数下，标准带符号划分的右闭块较大统计量的完整分布。猜想中的平移量将这一分布与 B 型第二类 Stirling 多项式联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero block accounts for the zero-pair domain, the upper bound in the statistic is inclusive, and the Stirling recurrence contributes zero for the missing term at pair count zero. Counts exceeding the radius give an empty sum and zero on the right.",
+        "correspondence": {
+          "conclusion": "The polynomial that sums the right-closer-bigger statistic over the full standard partition domain equals the type B Stirling polynomial times the stated power of the indeterminate.",
+          "correspondence": "Signed letters are generated once from the signed interval, and label fibers describe every partition once after taking the finite image and imposing standard form. The filtered pairs are exactly the source statistic.",
+          "definitions": "Definition 7 supplies standard partitions, Definition 12 item 4 supplies the counted pairs, and Definitions 5 and 6 supply the initial row and Stirling polynomial recurrence.",
+          "hypotheses": "The parameters are nonnegative integers. Each summand represents a nonempty-block standard signed partition of the specified interval with twice the pair count plus one blocks.",
+          "reviewer": "site-review-xdyO1HU7JcViAnGLS35ricLGxebOtKlIwYtNcdZTIuM",
+          "scope": "The author presents the displayed aggregate equality as a conjectural consequence of her pointwise claim. The formal target selects the displayed aggregate equality and quantifies over the full parameter domain.",
+          "source_statement": "Amrita Acharyya explicitly displays the generating-function equality in section two, page eight of arXiv version one, immediately after Conjecture 20."
+        },
+        "dependencies": "The Lean target imports Mathlib. The comparison uses Definition 7, Definition 12 item 4 and Definitions 5 and 6. Theorem 9 and Lemma 19 explain why the pointwise conjecture would imply the display.",
+        "domains": "The two parameters and all block indices are natural numbers. The letters range over the finite signed integer interval. The equality compares formal polynomials with natural coefficients.",
+        "evidence": {
+          "audit_sha256": "b1485df407668a41cf6d93da039753c88620a15631ac7069a0eb27d8d87e0bab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8fb43f09bba6780f2f57c073f593dee302f940db23b58de0fa4e085f7733f0af"
+        },
+        "nonvacuity": "Every radius admits the single-block partition at pair count zero. At size one and pair count one the ordered blocks containing zero, minus one, and one make the partition domain nonempty.",
+        "preparer": "site-publication-ab0259842ce6f47e23175eef4d0f0e82d9fafcfa",
+        "reviewer": "site-review-xdyO1HU7JcViAnGLS35ricLGxebOtKlIwYtNcdZTIuM",
+        "source_sha256": "1fc88505c6e38cbd641e1c2ea3ae97b657e772816f9ffde033043f35aa5209c5",
+        "target_digest": "363fe338391d99b51dc361396aaf68903edbb7972bf7dc0329f1c30db09943c8"
+      },
       "source": {
         "authors": [
           "Amrita Acharyya"
@@ -34,7 +58,7 @@
         "revision": "ab0259842ce6f47e23175eef4d0f0e82d9fafcfa",
         "sha256": "1fc88505c6e38cbd641e1c2ea3ae97b657e772816f9ffde033043f35aa5209c5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "363fe338391d99b51dc361396aaf68903edbb7972bf7dc0329f1c30db09943c8"
     }
   }

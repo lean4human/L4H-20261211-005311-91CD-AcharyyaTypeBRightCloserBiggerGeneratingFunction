@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For all nonnegative integers $n,k$, does the following identity hold as a polynomial in the indeterminate $q$?",
+      "id": "natural-parameters",
+      "lean_fragment": "    ∀ n k : ℕ,\n      let blockIndices := Finset.range (2 * k + 1)\n      let signedIndices := (Finset.univ : Finset (Fin (2 * n + 1)))\n      let signedLetter := fun (i : Fin (2 * n + 1)) => (i.val : ℤ) - (n : ℤ)\n      let letters := signedIndices.image signedLetter",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\langle n\\rangle=\\{-n,-n+1,\\ldots,n\\}$. The set $S_B(\\langle n\\rangle,k)$ consists of standard type B partitions $\\pi=S_0/S_1/\\cdots/S_{2k}$ of $\\langle n\\rangle$. The blocks are nonempty, pairwise disjoint and cover $\\langle n\\rangle$. The zero block satisfies $0\\in S_0$ and $S_0=-S_0$. For $1\\le r\\le k$, the blocks satisfy $S_{2r}=-S_{2r-1}$ and $m_{2r}\\in S_{2r}$, where $-S=\\{-s\\mid s\\in S\\}$ and $m_j=\\min_{s\\in S_j}|s|$. The standard order is $0=m_0<m_2<\\cdots<m_{2k}$.",
+      "id": "signed-partition-domain",
+      "lean_fragment": "      let blockIndices := Finset.range (2 * k + 1)\n      let signedIndices := (Finset.univ : Finset (Fin (2 * n + 1)))\n      let signedLetter := fun (i : Fin (2 * n + 1)) => (i.val : ℤ) - (n : ℤ)\n      let letters := signedIndices.image signedLetter\n      let block := fun (partition : List (Finset ℤ)) (j : ℕ) => partition[j]?.getD ∅\n      let minAbs := fun (s : Finset ℤ) => (s.image Int.natAbs).min.untopD 0\n      let maxAbs := fun (s : Finset ℤ) => s.sup Int.natAbs\n      let negate := fun (s : Finset ℤ) => s.image fun z => -z\n      let standard := fun (partition : List (Finset ℤ)) =>\n        (∀ j ∈ blockIndices, (block partition j).Nonempty) ∧\n        0 ∈ block partition 0 ∧ negate (block partition 0) = block partition 0 ∧\n        (∀ r ∈ Finset.range k,\n          block partition (2 * r + 2) = negate (block partition (2 * r + 1))) ∧\n        (∀ r ∈ Finset.range k,\n          (minAbs (block partition (2 * r + 2)) : ℤ) ∈ block partition (2 * r + 2)) ∧\n        (∀ r ∈ Finset.range (k + 1), ∀ t ∈ Finset.range (k + 1), r < t →\n          minAbs (block partition (2 * r)) < minAbs (block partition (2 * t)))\n      let labelings := (Finset.univ : Finset (Fin (2 * n + 1) → Fin (2 * k + 1)))\n      let partitions := (labelings.image fun label =>\n        (List.range (2 * k + 1)).map fun j =>\n          (signedIndices.filter fun i => (label i).val = j).image signedLetter).filter standard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\langle n\\rangle=\\{-n,-n+1,\\ldots,n\\}$. The set $S_B(\\langle n\\rangle,k)$ consists of standard type B partitions $\\pi=S_0/S_1/\\cdots/S_{2k}$ of $\\langle n\\rangle$. The blocks are nonempty, pairwise disjoint and cover $\\langle n\\rangle$. The zero block satisfies $0\\in S_0$ and $S_0=-S_0$. For $1\\le r\\le k$, the blocks satisfy $S_{2r}=-S_{2r-1}$ and $m_{2r}\\in S_{2r}$, where $-S=\\{-s\\mid s\\in S\\}$ and $m_j=\\min_{s\\in S_j}|s|$. The standard order is $0=m_0<m_2<\\cdots<m_{2k}$.",
+      "id": "standard-form",
+      "lean_fragment": "      let minAbs := fun (s : Finset ℤ) => (s.image Int.natAbs).min.untopD 0\n      let maxAbs := fun (s : Finset ℤ) => s.sup Int.natAbs\n      let negate := fun (s : Finset ℤ) => s.image fun z => -z\n      let standard := fun (partition : List (Finset ℤ)) =>\n        (∀ j ∈ blockIndices, (block partition j).Nonempty) ∧\n        0 ∈ block partition 0 ∧ negate (block partition 0) = block partition 0 ∧\n        (∀ r ∈ Finset.range k,\n          block partition (2 * r + 2) = negate (block partition (2 * r + 1))) ∧\n        (∀ r ∈ Finset.range k,\n          (minAbs (block partition (2 * r + 2)) : ℤ) ∈ block partition (2 * r + 2)) ∧\n        (∀ r ∈ Finset.range (k + 1), ∀ t ∈ Finset.range (k + 1), r < t →\n          minAbs (block partition (2 * r)) < minAbs (block partition (2 * t)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each block write $M_j=\\max_{s\\in S_j}|s|$. The statistic in Definition 12, item 4, is\n$$\n\\operatorname{rcb}_B(\\pi)=\\#\\bigl\\{(s,j)\\mid 0\\le j\\le 2k,\\ \\exists\\,i<j\\ \\text{with}\\ s\\in S_i,\\ 0<s\\le M_j\\bigr\\},\n$$\nwhere $i$ is a nonnegative block index. Each pair counts a strictly positive signed letter and a block strictly to its right whose maximum absolute value is at least that letter.",
+      "id": "right-closer-bigger-statistic",
+      "lean_fragment": "      let rcb := fun (partition : List (Finset ℤ)) =>\n        ((letters.product blockIndices).filter fun p =>\n          (∃ i ∈ Finset.range p.2, p.1 ∈ block partition i) ∧\n          0 < p.1 ∧ p.1 ≤ (maxAbs (block partition p.2) : ℤ)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The polynomials $S_B[n,k]$ are the type B $q$-Stirling numbers of the second kind from Definition 6. Set $[m]_q=\\sum_{a=0}^{m-1}q^a$ for positive $m$. The initial and boundary values are $S_B[0,k]=\\delta_{0,k}$ and $S_B[n,-1]=0$, where $\\delta_{0,k}$ is one when $k=0$ and zero otherwise. For $n\\ge 1$ and $k\\ge 0$, the recurrence is\n$$\nS_B[n,k]=S_B[n-1,k-1]+[2k+1]_q\\,S_B[n-1,k].\n$$",
+      "id": "type-b-stirling-polynomials",
+      "lean_fragment": "      let q := (Polynomial.X : Polynomial ℕ)\n      let qStirling : ℕ → ℕ → Polynomial ℕ :=\n        Nat.rec (motive := fun _ => ℕ → Polynomial ℕ)\n          (fun j => if j = 0 then 1 else 0)\n          (fun _ prev j =>\n            let stayTerm := ((Finset.range (2 * j + 1)).sum fun a => q ^ a) * prev j\n            match j with\n            | 0 => stayTerm\n            | Nat.succ h => prev h + stayTerm)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all nonnegative integers $n,k$, does the following identity hold as a polynomial in the indeterminate $q$?\n$$\n\\sum_{\\pi\\in S_B(\\langle n\\rangle,k)} q^{\\operatorname{rcb}_B(\\pi)}\n= q^{k(k-1)} S_B[n,k].\n$$",
+      "id": "aggregate-identity",
+      "lean_fragment": "      let q := (Polynomial.X : Polynomial ℕ)\n      let qStirling : ℕ → ℕ → Polynomial ℕ :=\n        Nat.rec (motive := fun _ => ℕ → Polynomial ℕ)\n          (fun j => if j = 0 then 1 else 0)\n          (fun _ prev j =>\n            let stayTerm := ((Finset.range (2 * j + 1)).sum fun a => q ^ a) * prev j\n            match j with\n            | 0 => stayTerm\n            | Nat.succ h => prev h + stayTerm)\n      (partitions.sum fun partition => q ^ rcb partition) = q ^ (k * (k - 1)) * qStirling n k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ab0259842ce6f47e23175eef4d0f0e82d9fafcfa",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement enumerates the standard signed partitions, counts the qualifying letter and block pairs, and asks whether the resulting generating polynomial equals the shifted Stirling polynomial for all sizes and pair counts.",
+      "credit": "Amrita Acharyya states the generating-function equality and defines the type B statistic after Einar Steingrímsson. Bruce E. Sagan and Joshua P. Swanson are credited for the type B Stirling polynomials, the signed partitions, and the inversion generating function.",
+      "motivation": "The identity would determine how often each value of the right-closer-bigger statistic occurs among standard type B partitions of each size and block count.",
+      "statement": "For all nonnegative integers $n,k$, does the following identity hold as a polynomial in the indeterminate $q$?\n$$\n\\sum_{\\pi\\in S_B(\\langle n\\rangle,k)} q^{\\operatorname{rcb}_B(\\pi)}\n= q^{k(k-1)} S_B[n,k].\n$$",
+      "title": "Acharyya’s generating function for the right-closer-bigger statistic on standard type B partitions"
+    },
+    "zh": {
+      "contribution": "Lean 陈述枚举所有标准带符号划分，计数符合条件的带符号元素与块的配对，并询问所得生成多项式在每种大小和块对数下是否等于乘上指定幂次后的 Stirling 多项式。",
+      "credit": "Amrita Acharyya 写出了这一生成函数等式，并将 Einar Steingrímsson 的统计量推广到 B 型。B 型 Stirling 多项式、带符号划分和逆序统计量的生成函数归功于 Bruce E. Sagan 和 Joshua P. Swanson。",
+      "motivation": "这个恒等式若成立，就能确定对每种大小和块数，标准 B 型集合划分的右闭块较大统计量各个取值出现的次数。",
+      "statement": "对所有非负整数 $n,k$，下式作为不定元 $q$ 的多项式恒等式是否成立？\n$$\n\\sum_{\\pi\\in S_B(\\langle n\\rangle,k)} q^{\\operatorname{rcb}_B(\\pi)}\n= q^{k(k-1)} S_B[n,k].\n$$",
+      "title": "Acharyya 关于标准 B 型集合划分的右闭块较大统计量生成函数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-005311-91CD-AcharyyaTypeBRightCloserBiggerGeneratingFunction",
+  "review_scope": {
+    "boundary_cases": "The zero block accounts for the zero-pair domain, the upper bound in the statistic is inclusive, and the Stirling recurrence contributes zero for the missing term at pair count zero. Counts exceeding the radius give an empty sum and zero on the right.",
+    "correspondence": {
+      "conclusion": "The polynomial that sums the right-closer-bigger statistic over the full standard partition domain equals the type B Stirling polynomial times the stated power of the indeterminate.",
+      "correspondence": "Signed letters are generated once from the signed interval, and label fibers describe every partition once after taking the finite image and imposing standard form. The filtered pairs are exactly the source statistic.",
+      "definitions": "Definition 7 supplies standard partitions, Definition 12 item 4 supplies the counted pairs, and Definitions 5 and 6 supply the initial row and Stirling polynomial recurrence.",
+      "hypotheses": "The parameters are nonnegative integers. Each summand represents a nonempty-block standard signed partition of the specified interval with twice the pair count plus one blocks.",
+      "reviewer": "site-review-xdyO1HU7JcViAnGLS35ricLGxebOtKlIwYtNcdZTIuM",
+      "scope": "The author presents the displayed aggregate equality as a conjectural consequence of her pointwise claim. The formal target selects the displayed aggregate equality and quantifies over the full parameter domain.",
+      "source_statement": "Amrita Acharyya explicitly displays the generating-function equality in section two, page eight of arXiv version one, immediately after Conjecture 20."
+    },
+    "dependencies": "The Lean target imports Mathlib. The comparison uses Definition 7, Definition 12 item 4 and Definitions 5 and 6. Theorem 9 and Lemma 19 explain why the pointwise conjecture would imply the display.",
+    "domains": "The two parameters and all block indices are natural numbers. The letters range over the finite signed integer interval. The equality compares formal polynomials with natural coefficients.",
+    "nonvacuity": "Every radius admits the single-block partition at pair count zero. At size one and pair count one the ordered blocks containing zero, minus one, and one make the partition domain nonempty.",
+    "preparer": "site-publication-ab0259842ce6f47e23175eef4d0f0e82d9fafcfa",
+    "reviewer": "site-review-xdyO1HU7JcViAnGLS35ricLGxebOtKlIwYtNcdZTIuM",
+    "source_sha256": "1fc88505c6e38cbd641e1c2ea3ae97b657e772816f9ffde033043f35aa5209c5",
+    "target_digest": "363fe338391d99b51dc361396aaf68903edbb7972bf7dc0329f1c30db09943c8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amrita Acharyya"
+    ],
+    "locator": "Section 2, page 8, the displayed generating-function equality immediately following Conjecture 20.",
+    "path": "README.md",
+    "prior_credit": "Acharyya credits Bruce E. Sagan and Joshua P. Swanson for the type B Stirling numbers, standard signed partitions and the inversion generating function. The right-closer-bigger statistic is Acharyya’s type B analogue of Einar Steingrímsson’s statistic on ordered set partitions.",
+    "revision": "ab0259842ce6f47e23175eef4d0f0e82d9fafcfa",
+    "sha256": "1fc88505c6e38cbd641e1c2ea3ae97b657e772816f9ffde033043f35aa5209c5"
+  },
+  "source_digest": "1fc88505c6e38cbd641e1c2ea3ae97b657e772816f9ffde033043f35aa5209c5",
+  "sources": {
+    "README.md": {
+      "sha256": "1fc88505c6e38cbd641e1c2ea3ae97b657e772816f9ffde033043f35aa5209c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ n k : ℕ,\n      let blockIndices := Finset.range (2 * k + 1)\n      let signedIndices := (Finset.univ : Finset (Fin (2 * n + 1)))\n      let signedLetter := fun (i : Fin (2 * n + 1)) => (i.val : ℤ) - (n : ℤ)\n      let letters := signedIndices.image signedLetter\n      let block := fun (partition : List (Finset ℤ)) (j : ℕ) => partition[j]?.getD ∅\n      let minAbs := fun (s : Finset ℤ) => (s.image Int.natAbs).min.untopD 0\n      let maxAbs := fun (s : Finset ℤ) => s.sup Int.natAbs\n      let negate := fun (s : Finset ℤ) => s.image fun z => -z\n      let standard := fun (partition : List (Finset ℤ)) =>\n        (∀ j ∈ blockIndices, (block partition j).Nonempty) ∧\n        0 ∈ block partition 0 ∧ negate (block partition 0) = block partition 0 ∧\n        (∀ r ∈ Finset.range k,\n          block partition (2 * r + 2) = negate (block partition (2 * r + 1))) ∧\n        (∀ r ∈ Finset.range k,\n          (minAbs (block partition (2 * r + 2)) : ℤ) ∈ block partition (2 * r + 2)) ∧\n        (∀ r ∈ Finset.range (k + 1), ∀ t ∈ Finset.range (k + 1), r < t →\n          minAbs (block partition (2 * r)) < minAbs (block partition (2 * t)))\n      let labelings := (Finset.univ : Finset (Fin (2 * n + 1) → Fin (2 * k + 1)))\n      let partitions := (labelings.image fun label =>\n        (List.range (2 * k + 1)).map fun j =>\n          (signedIndices.filter fun i => (label i).val = j).image signedLetter).filter standard\n      let rcb := fun (partition : List (Finset ℤ)) =>\n        ((letters.product blockIndices).filter fun p =>\n          (∃ i ∈ Finset.range p.2, p.1 ∈ block partition i) ∧\n          0 < p.1 ∧ p.1 ≤ (maxAbs (block partition p.2) : ℤ)).card\n      let q := (Polynomial.X : Polynomial ℕ)\n      let qStirling : ℕ → ℕ → Polynomial ℕ :=\n        Nat.rec (motive := fun _ => ℕ → Polynomial ℕ)\n          (fun j => if j = 0 then 1 else 0)\n          (fun _ prev j =>\n            let stayTerm := ((Finset.range (2 * j + 1)).sum fun a => q ^ a) * prev j\n            match j with\n            | 0 => stayTerm\n            | Nat.succ h => prev h + stayTerm)\n      (partitions.sum fun partition => q ^ rcb partition) = q ^ (k * (k - 1)) * qStirling n k\n",
+    "state": "preparing",
+    "target_digest": "363fe338391d99b51dc361396aaf68903edbb7972bf7dc0329f1c30db09943c8"
+  },
+  "target_id": "proposition"
+}

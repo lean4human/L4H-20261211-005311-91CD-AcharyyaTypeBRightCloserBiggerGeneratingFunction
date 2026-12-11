@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The signed interval is still inhabited when the radius is zero. With too many block pairs the sum is over an empty set.",
+      "clause": "natural-parameters",
+      "conclusion": "For each parameter pair the target asks for equality of two polynomials, with the indeterminate constructed within the quantified body.",
+      "definitions": "The first natural parameter is the radius of the signed integer interval and the second is the number of opposite nonzero block pairs.",
+      "dependencies": "Natural numbers represent the parameters and block indices. The signed-letter map subtracts the radius in the integers, so negative letters are retained.",
+      "hypotheses": "There are no further premises on the two parameters. Standard form constrains the summation index inside the equality.",
+      "nonvacuity": "The unique partition with a single zero block supplies an admissible instance at radius zero and also at every other radius.",
+      "quantifiers": "Every nonnegative integer pair is bound by the outer universal quantifier, including a zero value in either coordinate.",
+      "scope_and_credit": "Acharyya uses general size and pair-count parameters in the displayed formula and Definition 7. The zero and empty-domain cases are the standard recurrence conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With zero pairs there is just one label and thus one block. If the number of positions exceeds the number of letters no labeling has all nonempty fibers.",
+      "clause": "signed-partition-domain",
+      "conclusion": "Every valid list determines one labeling by membership in its unique block. Taking a finite image counts each resulting standard ordered list once.",
+      "definitions": "Subtracting the radius from the finite indices bijectively enumerates the signed interval. Their label fibers are indexed by all block positions in order.",
+      "dependencies": "Finite indices, total functions into the block positions, the injective signed-letter map and the image filter supply this enumeration.",
+      "hypotheses": "A total labeling gives disjoint fibers covering the interval. The filter additionally requires nonemptiness at every position and applies the standard-form rules.",
+      "nonvacuity": "For size one with one pair, the ordered blocks containing zero, minus one and one give a standard list with three nonempty blocks.",
+      "quantifiers": "At each fixed size and pair count the sum ranges over all standard partitions of the signed interval with the required block count.",
+      "scope_and_credit": "This is the standard signed partition domain of Definition 7, credited by Acharyya to Sagan and Swanson, and used in the display on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no nonzero pairs the opposition and orientation conditions are empty, and even-block order contains no comparison. Valid minima are taken on nonempty blocks.",
+      "clause": "standard-form",
+      "conclusion": "The even-block minima are strictly increasing. Zero membership forces the first minimum to be zero and disjointness makes the other minima positive.",
+      "definitions": "Negation takes the image under integer sign reversal. The minimum is taken over absolute values, then viewed as a signed integer to test membership.",
+      "dependencies": "The standard-form filter uses membership, integer negation, absolute values and comparisons of natural minima. Disjointness comes from the label fibers.",
+      "hypotheses": "The zero block contains zero and equals its negative. Each even nonzero block is opposite the preceding odd block and contains its nonnegative minimum of absolute values.",
+      "nonvacuity": "Single negative and positive letters in consecutive blocks, with positive letters in increasing order, give standard partitions when every nonzero pair is a singleton pair.",
+      "quantifiers": "All block positions are checked for nonemptiness. Pair orientation and opposition range over the nonzero pairs and order ranges over all even positions.",
+      "scope_and_credit": "The four standard-form conditions come from Definition 7 on page four, with the block conventions credited to Sagan and Swanson.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No earlier index exists for the zero block. Zero and negative letters are excluded, while equality at the positive upper bound is retained.",
+      "clause": "right-closer-bigger-statistic",
+      "conclusion": "A pair is counted once when an earlier block exists with that letter and the bounds hold. A block and its index identify the same target in a fixed partition.",
+      "definitions": "The closer of a block is the largest absolute value of a block element. The statistic is the cardinality of the finite set of qualifying letter and block pairs.",
+      "dependencies": "The construction uses the partition enumeration, finite products of letters and block indices, absolute maxima, and a cardinality after filtering.",
+      "hypotheses": "The letter belongs to an earlier block and is strictly positive. The signed comparison allows the letter to equal the target block maximum in absolute value.",
+      "nonvacuity": "In the standard list whose zero block consists of zero and both signs of one, followed by the singleton blocks for minus two and two, the letter one qualifies at both later positions.",
+      "quantifiers": "For each partition, every signed letter and every target block index is considered. The witness index ranges strictly below the target index.",
+      "scope_and_credit": "Acharyya defines the right-closer-bigger statistic in Definition 12 item 4 as a type B analogue of Steingrímsson’s statistic and applies it to standard partitions here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At count zero the missing negative-index term is zero, so only the stay term occurs with geometric sum one. Above the radius the recurrence gives zero.",
+      "clause": "type-b-stirling-polynomials",
+      "conclusion": "At positive pair count the preceding entry at one fewer pair is added to the preceding entry at the same count multiplied by the displayed geometric sum.",
+      "definitions": "The polynomial indeterminate is the natural-coefficient indeterminate. The finite sum of powers starts at exponent zero and runs through twice the current pair count.",
+      "dependencies": "Natural recursion starts from the Kronecker delta row. Addition, multiplication, powers and the geometric sum are operations in the natural-coefficient polynomial semiring.",
+      "hypotheses": "The initial row is one at pair count zero and zero elsewhere. The recurrence starts with the successor of the radius and uses the preceding row.",
+      "nonvacuity": "There is a unit initial polynomial. At size one and pair count one the recurrence gives one from the preceding row at zero pairs.",
+      "quantifiers": "The recursion defines a polynomial at every pair of natural indices. The positive-radius step applies to every block-pair count.",
+      "scope_and_credit": "This uses the initial row of Definition 5 and the polynomial recurrence of Definition 6, credited by Acharyya to Sagan and Swanson.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At counts zero and one the shift is zero, with natural subtraction giving zero at count zero. For counts above the radius both sides are zero.",
+      "clause": "aggregate-identity",
+      "conclusion": "The positive assertion is equality of formal polynomials with natural coefficients and therefore asks that every degree have the same coefficient on the two sides.",
+      "definitions": "The summand is the indeterminate raised to the right-closer-bigger count. The right side is the type B Stirling polynomial times the indeterminate to the displayed shift exponent.",
+      "dependencies": "The proposition uses the finite enumeration, the statistic and the independently defined Stirling recursion. Lemma 19 and Theorem 9 explain the paper’s motivation.",
+      "hypotheses": "The fixed partition conditions apply only to the summation domain. The equality itself contains no assumption about a standardized complement or individual inversion count.",
+      "nonvacuity": "The zero-pair case has an admissible partition and a nonzero polynomial. Each coefficient records the number of partitions whose statistic has the corresponding value.",
+      "quantifiers": "For every size and pair count, the complete left sum over standard partitions is equated to one polynomial on the right.",
+      "scope_and_credit": "The exact displayed equality immediately after Conjecture 20 is attributed to Amrita Acharyya. The proof below the display establishes Lemma 19’s involution and bijection.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8fb43f09bba6780f2f57c073f593dee302f940db23b58de0fa4e085f7733f0af",
+  "repository": "lean4human/L4H-20261211-005311-91CD-AcharyyaTypeBRightCloserBiggerGeneratingFunction",
+  "reviewer_operation": "site-review-xdyO1HU7JcViAnGLS35ricLGxebOtKlIwYtNcdZTIuM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target cover all parts of the author’s page eight display: the universal size and pair-count parameters, the full standard signed partition domain, the counted pairs from Definition 12 item 4, the second-kind type B Stirling recurrence and the displayed shift and equality. The equality is a statement in the original article whose author and location are preserved. The printed proof below the equation establishes the standardized complement bijection. The related fixed refutation deals with a particular correspondence between partitions and supplies no conclusion about equality of the complete coefficient distributions.",
+  "source_digest": "1fc88505c6e38cbd641e1c2ea3ae97b657e772816f9ffde033043f35aa5209c5",
+  "target_id": "proposition"
+}
