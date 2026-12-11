@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-005311-91CD-AcharyyaTypeBRightCloserBiggerGeneratingFunction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For all nonnegative integers $n,k$, does the following identity hold as a polynomial in the indeterminate $q$?\n$$\n\\sum_{\\pi\\in S_B(\\langle n\\rangle,k)} q^{\\operatorname{rcb}_B(\\pi)}\n= q^{k(k-1)} S_B[n,k].\n$$",
+          "title": "Acharyya’s generating function for the right-closer-bigger statistic on standard type B partitions",
+          "value": "The equality determines the full distribution of the right-closer-bigger statistic on standard signed partitions of each size and block count. The conjectured shift relates that distribution to the type B Stirling polynomials of the second kind."
+        },
+        "zh": {
+          "statement": "对所有非负整数 $n,k$，下式作为不定元 $q$ 的多项式恒等式是否成立？\n$$\n\\sum_{\\pi\\in S_B(\\langle n\\rangle,k)} q^{\\operatorname{rcb}_B(\\pi)}\n= q^{k(k-1)} S_B[n,k].\n$$",
+          "title": "Acharyya 关于标准 B 型集合划分的右闭块较大统计量生成函数",
+          "value": "该等式确定每一种大小和块数下，标准带符号划分的右闭块较大统计量的完整分布。猜想中的平移量将这一分布与 B 型第二类 Stirling 多项式联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Amrita Acharyya"
+        ],
+        "locator": "Section 2, page 8, the displayed generating-function equality immediately following Conjecture 20.",
+        "path": "README.md",
+        "prior_credit": "Acharyya credits Bruce E. Sagan and Joshua P. Swanson for the type B Stirling numbers, standard signed partitions and the inversion generating function. The right-closer-bigger statistic is Acharyya’s type B analogue of Einar Steingrímsson’s statistic on ordered set partitions.",
+        "revision": "ab0259842ce6f47e23175eef4d0f0e82d9fafcfa",
+        "sha256": "1fc88505c6e38cbd641e1c2ea3ae97b657e772816f9ffde033043f35aa5209c5"
+      },
+      "state": "preparing",
+      "target_digest": "363fe338391d99b51dc361396aaf68903edbb7972bf7dc0329f1c30db09943c8"
+    }
+  }
 }
